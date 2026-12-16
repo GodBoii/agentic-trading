@@ -1,7 +1,9 @@
+import PublicAnalytics from './public-analytics'
 import Sentinel from '@/components/sentinel/sentinel'
 import { createClient } from '@/lib/supabase/server'
 
 export const metadata = {
+    alternates: { canonical: 'https://www.polycognition.online/' },
     title: 'PolyCognition — AI Trading Agents for Indian Markets',
     description:
         'Connect your Dhan broker and let AI agents scan the NSE universe, surface intraday opportunities, and execute within your risk limits.',
@@ -40,5 +42,5 @@ async function readSignedIn(): Promise<boolean> {
 }
 
 export default async function HomePage() {
-    return <Sentinel signedIn={await readSignedIn()} />
+    return <><Sentinel signedIn={await readSignedIn()} /><PublicAnalytics /></>
 }
